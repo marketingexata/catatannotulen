@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>NotulenKu — Dashboard Catatan Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #F8FBFF;
+      --surface-hover: #F0F9FF;
+      --primary: #38BDF8;
+      --primary-dark: #0284C7;
+      --primary-soft: #E0F2FE;
+      --primary-border: #BAE6FD;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      --border: #E2E8F0;
+      --danger: #EF4444;
+      --danger-soft: #FEE2E2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(14, 165, 233, 0.06);
+      --shadow-md: 0 10px 30px rgba(14, 165, 233, 0.10);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --bottom-nav-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 220px);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Header & Desktop Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.26);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs-desktop {
+      display: flex;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover { color: var(--primary-dark); }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.14);
+    }
+
+    .badge-count {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--surface-hover);
+    }
+
+    /* Mobile Bottom Navigation (Hidden on Desktop) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px calc(8px + var(--safe-bottom));
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .bottom-nav .nav-btn {
+      flex-direction: row;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 13px;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+    }
+
+    .bottom-nav .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+
+    .setup-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #0369A1;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .setup-banner.show { display: flex; }
+
+    .view { display: none; animation: fadeUp 0.24s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .card-title h2 {
+      font-size: clamp(1.12rem, 2.5vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .live-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .optional-tag {
+      font-weight: 500;
+      color: var(--text-light);
+      font-size: 0.78rem;
+    }
+
+    /* Font size 16px mencegah auto-zoom di Safari iOS */
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      font-size: 16px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:focus, textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+    }
+
+    textarea {
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .chips-row,
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .filter-bar {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .editor-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-light);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      min-height: 46px;
+      border-radius: 13px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 24px rgba(14, 165, 233, 0.34);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.24);
+    }
+
+    .btn-danger:hover { background: #DC2626; }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 40px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* History Toolbar & Responsive Grid */
+    .history-toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-box input { padding-left: 42px; }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+    }
+
+    .note-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-cat {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note-time {
+      font-size: 0.73rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .note-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 8px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .note-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      white-space: pre-wrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .action-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .action-pill:hover, .action-pill:active {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--surface-hover);
+    }
+
+    .action-pill.delete:hover, .action-pill.delete:active {
+      border-color: #FCA5A5;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 18px;
+      background: var(--surface);
+      border: 1.5px dashed var(--primary-border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state svg { color: var(--primary); margin-bottom: 12px; }
+    .empty-state h3 { color: var(--text-main); font-size: 1.02rem; margin-bottom: 6px; }
+    .empty-state p { font-size: 0.86rem; }
+
+    /* Circular Percentage Loading Overlay */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .loader-overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .loader-card {
+      background: #FFFFFF;
+      border: 1px solid var(--primary-border);
+      border-radius: 24px;
+      padding: 28px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      width: min(100%, 290px);
+    }
+
+    .progress-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .progress-ring-pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      animation: ringPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+
+    .progress-svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+
+    .progress-track {
+      fill: none;
+      stroke: #E0F2FE;
+      stroke-width: 8;
+    }
+
+    .progress-bar {
+      fill: none;
+      stroke: url(#skyGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 289.03;
+      stroke-dashoffset: 289.03;
+      transition: stroke-dashoffset 0.25s ease;
+    }
+
+    .progress-percent {
+      position: absolute;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .loader-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .loader-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Modals (Desktop Centered / Mobile Bottom Sheet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: popUp 0.22s ease;
+    }
+
+    .modal-sm { max-width: 420px; }
+
+    .sheet-handle {
+      display: none;
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: -6px auto 14px;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideSheet {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-body-content {
+      white-space: pre-wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--text-main);
+      max-height: 46dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overflow-wrap: anywhere;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.24s ease;
+    }
+
+    .toast.success { background: #0369A1; }
+    .toast.error { background: var(--danger); }
+
+    /* Mobile Optimization (All Phone Sizes: 320px - 640px) */
+    @media (max-width: 640px) {
+      .nav-tabs-desktop { display: none; }
+      .bottom-nav { display: block; }
+
+      .topbar-inner { padding: 10px 14px; }
+
+      .container {
+        margin: 14px auto calc(var(--bottom-nav-h) + var(--safe-bottom) + 22px);
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+
+      .card-header {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+      }
+
+      .live-clock {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Swipe horizontal halus untuk chip kategori & filter di HP */
+      .chips-row,
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .chips-row::-webkit-scrollbar,
+      .filter-bar::-webkit-scrollbar { display: none; }
+
+      textarea { min-height: 170px; }
+
+      .form-actions {
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+
+      .form-actions .btn { width: 100%; }
+
+      .notes-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .note-card { padding: 16px; }
+
+      /* Bottom Sheet Modal di HP */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 16px calc(20px + var(--safe-bottom));
+        animation: slideSheet 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sheet-handle { display: block; }
+
+      .toast-wrap {
+        left: 14px;
+        right: 14px;
+        bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 12px);
+      }
+
+      .toast { text-align: center; }
+    }
+
+    /* Ultra-Small Phones (<= 360px, misal iPhone SE lama / Android mini) */
+    @media (max-width: 360px) {
+      .brand-text span { display: none; }
+      .bottom-nav .nav-btn { font-size: 0.78rem; padding: 8px 6px; gap: 5px; }
+      .action-pill { padding: 7px 10px; font-size: 0.75rem; }
+      .card { padding: 15px 13px; }
+    }
+
+    /* Landscape Phone Height Fix */
+    @media (max-height: 500px) and (orientation: landscape) {
+      textarea { min-height: 110px; }
+      .loader-card { padding: 18px 24px; }
+      .progress-wrap { width: 84px; height: 84px; margin-bottom: 10px; }
+      .progress-svg { width: 84px; height: 84px; }
+      .progress-percent { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>NotulenKu</h1>
+          <span>Catatan Cepat & Terarsip</span>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="nav-tabs-desktop" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-tab="input" type="button">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Input Notulen
+        </button>
+        <button class="nav-btn" data-tab="riwayat" type="button">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Riwayat
+          <span class="badge-count history-count-badge">0</span>
+        </button>
+      </nav>
+
+      <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Pengaturan Koneksi Spreadsheet" title="Pengaturan URL Apps Script">
+        <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Setup Banner -->
+    <div class="setup-banner" id="setupBanner">
+      <span><strong>Belum terhubung ke Spreadsheet:</strong> Pasang URL Aplikasi Web Apps Script agar catatan tersimpan otomatis.</span>
+      <button class="btn btn-primary btn-sm" id="bannerSetupBtn" type="button">Pasang URL</button>
+    </div>
+
+    <!-- MENU 1: INPUT NOTULEN -->
+    <section id="view-input" class="view active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>Tulis Catatan Baru</h2>
+            <p>Ketik apa saja—tanggal & jam tercatat otomatis di Spreadsheet.</p>
+          </div>
+          <div class="live-clock">
+            <span class="pulse-dot"></span>
+            <span id="liveDateTime">Memuat waktu...</span>
+          </div>
+        </div>
+
+        <form id="noteForm">
+          <div class="form-group">
+            <label for="inputJudul">Judul Catatan</label>
+            <input type="text" id="inputJudul" placeholder="Contoh: Hasil Rapat Mingguan / Ide Konten" autocomplete="off" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputKategori">Kategori / Label <span class="optional-tag">(opsional)</span></label>
+            <input type="text" id="inputKategori" placeholder="Pilih di bawah atau ketik sendiri..." autocomplete="off" />
+            <div class="chips-row" id="categoryChips">
+              <button type="button" class="chip" data-val="Rapat">Rapat</button>
+              <button type="button" class="chip" data-val="Ide">Ide</button>
+              <button type="button" class="chip" data-val="Tugas">Tugas</button>
+              <button type="button" class="chip" data-val="Penting">Penting</button>
+              <button type="button" class="chip" data-val="Umum">Umum</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputIsi">Isi Notulen / Catatan</label>
+            <textarea id="inputIsi" placeholder="Mulai ketik catatanmu di sini..." required></textarea>
+            <div class="editor-meta">
+              <span id="draftStatus">Draft otomatis tersimpan di HP ini</span>
+              <span id="wordCounter">0 kata · 0 karakter</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="resetBtn">Bersihkan</button>
+            <button type="submit" class="btn btn-primary">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Simpan ke Spreadsheet
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MENU 2: RIWAYAT CATATAN -->
+    <section id="view-riwayat" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>Riwayat Catatan</h2>
+            <p>Lihat, edit, atau hapus catatan yang tersimpan di Spreadsheet.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refreshBtn" type="button">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Muat Ulang
+          </button>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="search-box">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Cari judul, isi catatan, atau tanggal..." />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navigasi Mobile">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="input" type="button">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        Input Notulen
+      </button>
+      <button class="nav-btn" data-tab="riwayat" type="button">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Riwayat
+        <span class="badge-count history-count-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Loading Overlay with Animated Percentage -->
+  <div class="loader-overlay" id="loaderOverlay" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="progress-wrap">
+        <div class="progress-ring-pulse"></div>
+        <svg class="progress-svg" viewBox="0 0 112 112">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7DD3FC" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+          </defs>
+          <circle class="progress-track" cx="56" cy="56" r="46"></circle>
+          <circle class="progress-bar" id="progressBar" cx="56" cy="56" r="46"></circle>
+        </svg>
+        <div class="progress-percent" id="progressPercent">0%</div>
+      </div>
+      <div class="loader-label" id="loaderLabel">Memproses...</div>
+      <div class="loader-sub" id="loaderSub">Menghubungkan ke Google Spreadsheet</div>
+    </div>
+  </div>
+
+  <!-- Modal Lihat Detail -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <span class="note-cat" id="viewCat">Umum</span>
+          <h3 id="viewTitle" style="margin-top:8px;">Judul</h3>
+          <div id="viewMeta" style="font-size:0.78rem;color:var(--text-light);margin-top:3px;"></div>
+        </div>
+        <button class="icon-btn" type="button" onclick="closeModal('viewModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body-content" id="viewContent"></div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="copyDetailBtn" type="button">Salin Teks</button>
+        <button class="btn btn-primary" type="button" onclick="closeModal('viewModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Catatan -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>Edit Catatan</h3>
+        <button class="icon-btn" type="button" onclick="closeModal('editModal')" aria-label="Tutup">✕</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="editJudul">Judul Catatan</label>
+          <input type="text" id="editJudul" required />
+        </div>
+        <div class="form-group">
+          <label for="editKategori">Kategori / Label</label>
+          <input type="text" id="editKategori" />
+        </div>
+        <div class="form-group">
+          <label for="editIsi">Isi Catatan</label>
+          <textarea id="editIsi" required style="min-height:160px;"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal modal-sm">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3 style="color:var(--danger);">Hapus Catatan?</h3>
+        <button class="icon-btn" type="button" onclick="closeModal('deleteModal')" aria-label="Tutup">✕</button>
+      </div>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:8px;">
+        Kamu yakin ingin menghapus catatan <strong id="deleteTargetTitle" style="color:var(--text-main);"></strong>?
+      </p>
+      <p style="font-size:0.82rem;color:var(--text-light);">
+        Tindakan ini akan menghapus baris data di Spreadsheet secara permanen.
+      </p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('deleteModal')">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan URL Apps Script -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal modal-sm">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>Koneksi Spreadsheet</h3>
+        <button class="icon-btn" type="button" onclick="closeModal('settingsModal')" aria-label="Tutup">✕</button>
+      </div>
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="scriptUrlInput">URL Aplikasi Web Google Apps Script</label>
+          <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" required />
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">
+            Tempel URL hasil Deploy dari Google Apps Script Spreadsheet ID <code>1Xin7...Uscsw</code>.
+          </p>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('settingsModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan & Hubungkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    // Tempel URL Web App Apps Script di bawah ini agar langsung aktif permanen:
+    const DEFAULT_SCRIPT_URL = '';
+
+    const STORAGE_URL_KEY = 'notulenku_script_url';
+    const STORAGE_DRAFT_KEY = 'notulenku_draft';
+    const CIRCUMFERENCE = 2 * Math.PI * 46;
+
+    let notesData = [];
+    let activeCategoryFilter = 'Semua';
+    let deleteTargetId = null;
+    let loaderTimer = null;
+    let currentProgress = 0;
+
+    function getScriptUrl() {
+      return (DEFAULT_SCRIPT_URL || localStorage.getItem(STORAGE_URL_KEY) || '').trim();
+    }
+
+    function updateHistoryCount(count) {
+      document.querySelectorAll('.history-count-badge').forEach(el => {
+        el.textContent = count;
+      });
+    }
+
+    // --- Live Clock ---
+    function updateClock() {
+      const now = new Date();
+      const tgl = now.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('liveDateTime').textContent = `${tgl} · ${jam}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- Animated Percentage Loader ---
+    function setLoaderProgress(pct) {
+      currentProgress = Math.min(100, Math.max(0, Math.round(pct)));
+      const offset = CIRCUMFERENCE * (1 - currentProgress / 100);
+      document.getElementById('progressBar').style.strokeDashoffset = offset;
+      document.getElementById('progressPercent').textContent = currentProgress + '%';
+    }
+
+    function startLoader(label, sub = 'Menghubungkan ke Google Spreadsheet') {
+      clearInterval(loaderTimer);
+      document.getElementById('loaderLabel').textContent = label;
+      document.getElementById('loaderSub').textContent = sub;
+      setLoaderProgress(6);
+      document.getElementById('loaderOverlay').classList.add('show');
+      document.body.classList.add('modal-open');
+
+      loaderTimer = setInterval(() => {
+        if (currentProgress < 55) setLoaderProgress(currentProgress + 9);
+        else if (currentProgress < 82) setLoaderProgress(currentProgress + 4);
+        else if (currentProgress < 94) setLoaderProgress(currentProgress + 1);
+      }, 140);
+    }
+
+    function finishLoader(callback) {
+      clearInterval(loaderTimer);
+      setLoaderProgress(100);
+      setTimeout(() => {
+        document.getElementById('loaderOverlay').classList.remove('show');
+        syncBodyScrollLock();
+        if (typeof callback === 'function') callback();
+      }, 280);
+    }
+
+    // --- Safe Copy Helper (Works on iOS, Android, & file://) ---
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          ta.remove();
+        }
+      });
+    }
+
+    // --- Toast & Modals ---
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.24s ease';
+        setTimeout(() => el.remove(), 240);
+      }, 2800);
+    }
+
+    function syncBodyScrollLock() {
+      const anyOpen = document.querySelector('.modal-backdrop.show, .loader-overlay.show');
+      document.body.classList.toggle('modal-open', Boolean(anyOpen));
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('show');
+      syncBodyScrollLock();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+      syncBodyScrollLock();
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) {
+          bg.classList.remove('show');
+          syncBodyScrollLock();
+        }
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // --- Tabs Navigation (Synced Desktop & Mobile Bottom Bar) ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view').forEach(v => {
+        v.classList.toggle('active', v.id === 'view-' + tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabName === 'riwayat' && getScriptUrl()) {
+        fetchNotes();
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // --- Draft Auto-save & Counters ---
+    const inputJudul = document.getElementById('inputJudul');
+    const inputKategori = document.getElementById('inputKategori');
+    const inputIsi = document.getElementById('inputIsi');
+
+    function updateWordCount() {
+      const txt = inputIsi.value.trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('wordCounter').textContent = `${words} kata · ${inputIsi.value.length} karakter`;
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify({
+          judul: inputJudul.value,
+          kategori: inputKategori.value,
+          isi: inputIsi.value
+        }));
+      } catch (_) {}
+      updateWordCount();
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        inputJudul.value = d.judul || '';
+        inputKategori.value = d.kategori || '';
+        inputIsi.value = d.isi || '';
+        updateWordCount();
+      } catch (_) {}
+    }
+
+    [inputJudul, inputKategori, inputIsi].forEach(el => el.addEventListener('input', saveDraft));
+
+    document.querySelectorAll('#categoryChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        inputKategori.value = chip.dataset.val;
+        document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.toggle('active', c === chip));
+        saveDraft();
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('noteForm').reset();
+      document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      updateWordCount();
+      showToast('Formulir dibersihkan.');
+    });
+
+    // --- API Calls ---
+    async function fetchNotes(silent = false) {
+      const url = getScriptUrl();
+      if (!url) {
+        renderNotes();
+        return;
+      }
+      if (!silent) startLoader('Memuat Riwayat...', 'Mengambil data terbaru dari Spreadsheet');
+      try {
+        const res = await fetch(url + '?action=read', { redirect: 'follow' });
+        const json = await res.json();
+        if (json.status === 'success') {
+          notesData = json.data || [];
+          updateHistoryCount(notesData.length);
+          renderFilters();
+          renderNotes();
+        } else {
+          showToast(json.message || 'Gagal memuat catatan.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke Spreadsheet. Cek URL Apps Script.', 'error');
+      } finally {
+        if (!silent) finishLoader();
+      }
+    }
+
+    document.getElementById('noteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = getScriptUrl();
+      if (!url) {
+        openSettings();
+        showToast('Pasang URL Apps Script dulu ya!', 'error');
+        return;
+      }
+
+      if (document.activeElement) document.activeElement.blur();
+
+      const payload = {
+        action: 'create',
+        judul: inputJudul.value.trim(),
+        kategori: inputKategori.value.trim() || 'Umum',
+        isi: inputIsi.value.trim()
+      };
+
+      startLoader('Menyimpan Notulen...', 'Mengirim catatan ke Google Spreadsheet');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          document.getElementById('noteForm').reset();
+          document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+          localStorage.removeItem(STORAGE_DRAFT_KEY);
+          updateWordCount();
+          if (json.data) {
+            notesData.unshift(json.data);
+            updateHistoryCount(notesData.length);
+          }
+          finishLoader(() => {
+            showToast('Catatan tersimpan rapi di Spreadsheet!');
+            renderFilters();
+            renderNotes();
+          });
+        } else {
+          finishLoader(() => showToast(json.message || 'Gagal menyimpan.', 'error'));
+        }
+      } catch (err) {
+        finishLoader(() => showToast('Terjadi kendala koneksi saat menyimpan.', 'error'));
+      }
+    });
+
+    // --- Render Filters & History ---
+    function renderFilters() {
+      const cats = ['Semua', ...new Set(notesData.map(n => n.kategori || 'Umum'))];
+      if (!cats.includes(activeCategoryFilter)) activeCategoryFilter = 'Semua';
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = cats.map(c => `
+        <button type="button" class="chip ${c === activeCategoryFilter ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+      `).join('');
+
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategoryFilter = btn.dataset.cat;
+          renderFilters();
+          renderNotes();
+        });
+      });
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = notesData.filter(n => {
+        const matchCat = activeCategoryFilter === 'Semua' || (n.kategori || 'Umum') === activeCategoryFilter;
+        const matchKey = !keyword ||
+          (n.judul || '').toLowerCase().includes(keyword) ||
+          (n.isi || '').toLowerCase().includes(keyword) ||
+          (n.tanggal || '').toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <h3>Belum ada catatan ditemukan</h3>
+            <p>${notesData.length ? 'Coba ganti kata kunci pencarian atau filter kategori.' : 'Mulai tulis catatan pertamamu di menu Input Notulen.'}</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(n => `
+        <article class="note-card">
+          <div>
+            <div class="note-top">
+              <span class="note-cat">${escapeHtml(n.kategori || 'Umum')}</span>
+              <span class="note-time">${escapeHtml(n.tanggal)} · ${escapeHtml(n.waktu)}</span>
+            </div>
+            <h3 class="note-title">${escapeHtml(n.judul)}</h3>
+            <p class="note-excerpt">${escapeHtml(n.isi)}</p>
+          </div>
+          <div class="note-footer">
+            <button type="button" class="action-pill" onclick="openDetail('${escapeHtml(n.id)}')">Lihat</button>
+            <div class="note-actions">
+              <button type="button" class="action-pill" onclick="openEdit('${escapeHtml(n.id)}')">Edit</button>
+              <button type="button" class="action-pill delete" onclick="openDelete('${escapeHtml(n.id)}')">Hapus</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderNotes);
+    document.getElementById('refreshBtn').addEventListener('click', () => fetchNotes(false));
+
+    // --- Detail, Edit & Delete Handlers ---
+    window.openDetail = function(id) {
+      const note = notesData.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById('viewCat').textContent = note.kategori || 'Umum';
+      document.getElementById('viewTitle').textContent = note.judul;
+      document.getElementById('viewMeta').textContent = `Dibuat: ${note.tanggal} ${note.waktu}` + (note.updatedAt && note.updatedAt !== '-' ? ` · Diubah: ${note.updatedAt}` : '');
+      document.getElementById('viewContent').textContent = note.isi;
+      document.getElementById('copyDetailBtn').onclick = () => {
+        copyTextSafe(`${note.judul}\n(${note.tanggal} ${note.waktu})\n\n${note.isi}`)
+          .then(() => showToast('Catatan disalin ke clipboard!'))
+          .catch(() => showToast('Gagal menyalin teks.', 'error'));
+      };
+      openModal('viewModal');
+    };
+
+    window.openEdit = function(id) {
+      const note = notesData.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById('editId').value = note.id;
+      document.getElementById('editJudul').value = note.judul;
+      document.getElementById('editKategori').value = note.kategori || 'Umum';
+      document.getElementById('editIsi').value = note.isi;
+      openModal('editModal');
+    };
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = getScriptUrl();
+      if (!url) return openSettings();
+
+      if (document.activeElement) document.activeElement.blur();
+
+      const payload = {
+        action: 'update',
+        id: document.getElementById('editId').value,
+        judul: document.getElementById('editJudul').value.trim(),
+        kategori: document.getElementById('editKategori').value.trim() || 'Umum',
+        isi: document.getElementById('editIsi').value.trim()
+      };
+
+      closeModal('editModal');
+      startLoader('Memperbarui Catatan...', 'Menyimpan perubahan ke Spreadsheet');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          await fetchNotes(true);
+          finishLoader(() => showToast('Catatan berhasil diperbarui!'));
+        } else {
+          finishLoader(() => showToast(json.message || 'Gagal memperbarui.', 'error'));
+        }
+      } catch (err) {
+        finishLoader(() => showToast('Gagal terhubung saat mengedit.', 'error'));
+      }
+    });
+
+    window.openDelete = function(id) {
+      const note = notesData.find(n => n.id === id);
+      if (!note) return;
+      deleteTargetId = id;
+      document.getElementById('deleteTargetTitle').textContent = `"${note.judul}"`;
+      openModal('deleteModal');
+    };
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (!deleteTargetId) return;
+      const url = getScriptUrl();
+      closeModal('deleteModal');
+      startLoader('Menghapus Catatan...', 'Menghapus data dari Google Spreadsheet');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id: deleteTargetId }),
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          notesData = notesData.filter(n => n.id !== deleteTargetId);
+          updateHistoryCount(notesData.length);
+          finishLoader(() => {
+            renderFilters();
+            renderNotes();
+            showToast('Catatan berhasil dihapus.');
+          });
+        } else {
+          finishLoader(() => showToast(json.message || 'Gagal menghapus.', 'error'));
+        }
+      } catch (err) {
+        finishLoader(() => showToast('Gagal terhubung saat menghapus.', 'error'));
+      } finally {
+        deleteTargetId = null;
+      }
+    });
+
+    // --- Settings Modal ---
+    function openSettings() {
+      document.getElementById('scriptUrlInput').value = getScriptUrl();
+      openModal('settingsModal');
+    }
+
+    document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('bannerSetupBtn').addEventListener('click', openSettings);
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('scriptUrlInput').value.trim();
+      localStorage.setItem(STORAGE_URL_KEY, val);
+      closeModal('settingsModal');
+      checkConnectionBanner();
+      fetchNotes(false);
+    });
+
+    function checkConnectionBanner() {
+      const hasUrl = Boolean(getScriptUrl());
+      document.getElementById('setupBanner').classList.toggle('show', !hasUrl);
+    }
+
+    // --- Init ---
+    loadDraft();
+    checkConnectionBanner();
+    if (getScriptUrl()) fetchNotes(false);
+  </script>
+</body>
+</html>
